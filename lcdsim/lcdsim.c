@@ -343,9 +343,6 @@ static void lcdsim_draw_pixel_text(LCDSim *lcdsim)
         ? (grid_height - text_height) / 2
         : 0;
 
-    memset(lcdsim->gu.lcd_pixels, GREEN,
-           NUM_CHARS_LCD * LCD_FONT_WIDTH * LCD_FONT_HEIGHT);
-
     for (Uint16 dst_y = 0; dst_y < text_height; dst_y++)
     {
         Uint8 source_y = (Uint8)((dst_y / scale_y) % LCD_FONT_HEIGHT);
