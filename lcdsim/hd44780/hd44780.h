@@ -47,6 +47,7 @@ typedef struct {
 
 typedef struct {
     Uint8 *lcd_pixels;
+    Uint8 *lcd_pixel_response;
     SDL_Renderer *screen;
     SDL_Texture *image;
 } GraphicUnit;

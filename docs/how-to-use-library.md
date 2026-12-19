@@ -135,3 +135,17 @@ void lcd_init_lib(LCDSim *lcd)
 
 Once we are sure that the project compiles without errors of missing headers or functions not declared, now we can
 control the lcd through the third party library and see the characters on the LCD simulator.
+
+## Simulator timing
+
+The simulator queues LCD instructions and models a common Arduino Uno + PCF8574 I2C backpack at 100 kHz. Each LCD
+byte is estimated as six expander writes with 50 microseconds between the two nibbles, for about 1.18 ms per ordinary
+command or character (roughly 847 bytes per second). Clear and home commands use a 1.52 ms controller execution
+time. These are representative timings; backpack and library implementations vary.
+Instructions are queued so the display can fall behind an animation that writes too quickly. The queue holds up to
+4096 pending instructions; if it fills, the simulator reports and drops additional writes until it drains.
+
+Pixel transitions are interpolated over 120 ms when turning on and 180 ms when turning off. These defaults are
+representative of an STN character LCD and can be adjusted with `LCDSIM_PIXEL_RISE_TIME_MS` and
+`LCDSIM_PIXEL_FALL_TIME_MS` in `lcdsim-defs.h`. The window uses vertical sync when available, so it renders at the
+display's refresh rate without a fixed 50 FPS delay; this affects visual sampling, not the emulated LCD write rate.

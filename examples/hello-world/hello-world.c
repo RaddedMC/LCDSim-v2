@@ -9,6 +9,9 @@ int main (int argc, char** argv)
 
     /* Initialize the LCD object */
     lcd = LCDSim_Init();
+    if (lcd == NULL) {
+        return 1;
+    }
 
     lcd_init_lib(lcd);
     lcd_on();
@@ -32,9 +35,10 @@ int main (int argc, char** argv)
         /* Draw the LCD on window */
         LCDSim_Draw(lcd);
 
-        /* Refresh the window at 50 FPS */
         SDL_RenderPresent(lcd->gu.screen);
-        SDL_Delay(20);
+        if (!lcd->vsync_enabled) {
+            SDL_Delay(1);
+        }
     }
 
     lcd = LCDSim_Destroy(lcd);

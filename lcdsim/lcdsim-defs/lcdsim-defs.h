@@ -120,6 +120,12 @@
  * The modified pixel size of each pixel on the LCD. 
  */
 #define PIXEL_SIZE 3
+/* Scale the window, artwork, and character dots together. */
+#define LCDSIM_SCALE 2
+
+/* Representative STN LCD transition times; actual modules vary. */
+#define LCDSIM_PIXEL_RISE_TIME_MS 120
+#define LCDSIM_PIXEL_FALL_TIME_MS 180
 
 /* Values for the LCD pixel colors */
 typedef enum Color Color;
